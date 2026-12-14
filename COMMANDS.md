@@ -1,16 +1,15 @@
-# 📖 Yoda Bot v2.1.0 — Complete Command Reference Manual
+# 📖 Yoda Bot v2.2.0 — Complete Command Reference Manual
 ### The Definitive CLI & Web GUI Operating Manual for Dokkan Battle Automation
 
 ---
 
-## 🧭 The Golden Rule of Navigation: Double Enter (`2x Enter`)
+## 🧭 The Golden Rule of Navigation: `Space + Enter` (Clear) & `2x Enter` (Stop Farm)
 
-In any interactive prompt, farming loop, or configuration submenu:
-- **Press Enter once**: Yoda Bot displays:
-  ```text
-  [Press Enter again to clear screen & return to menu]
-  ```
-- **Press Enter again**: The bot immediately clears the terminal screen (`cls` on Windows, `clear` on Linux/Android) and returns to the main interactive menu cleanly without crashing or corrupting your state.
+- **Clear Screen & Return to Menu (`Space + Enter`)**:
+  At the `YODA $ ` prompt or any interactive sub-prompt, type a **Space (` `) and press Enter** to immediately clear the terminal (`cls` on Windows, `clear` on Linux/Android) and re-render the main menu.
+  Plain **Enter** exits sub-prompts cleanly without clearing the screen (and runs all stages where supported, such as `eza_run` / `seza_run`).
+- **Stop Long Farms Mid-Run (`2x Enter`)**:
+  While a multi-stage farm loop (`stage`, `awaken`, `eza`, `mission`) is actively running, press **Enter twice within 3 seconds** to stop gracefully after the current step without closing the bot.
 
 ---
 

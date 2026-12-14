@@ -1,23 +1,23 @@
-# ⚡ Yoda Bot v2.1.0 — Official Releases & Distribution
+# ⚡ Yoda Bot v2.2.0 — Official Releases & Distribution
 
-[![Release](https://img.shields.io/badge/Release-v2.1.0-gold?style=for-the-badge&logo=github)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.1.0)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android-blue?style=for-the-badge)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.1.0)
+[![Release](https://img.shields.io/badge/Release-v2.2.0-gold?style=for-the-badge&logo=github)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.0)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android-blue?style=for-the-badge)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.0)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](https://github.com/arthurliszkievich/yodabot-releases)
 
-Welcome to the official distribution repository for **Yoda Bot v2.1.0**, the premier high-performance automation suite and box management engine for *Dragon Ball Z: Dokkan Battle* (Global & Japan).
+Welcome to the official distribution repository for **Yoda Bot v2.2.0**, the premier high-performance automation suite and box management engine for *Dragon Ball Z: Dokkan Battle* (Global & Japan).
 
 ---
 
-## 📦 Direct Download Links (Release `v2.1.0`)
+## 📦 Direct Download Links (Release `v2.2.0`)
 
 Download the release package designed specifically for your operating system:
 
 | Platform / Component | Architecture / Format | Direct Download Link | Description |
 | :--- | :--- | :--- | :--- |
-| **Windows Desktop** | `x64` (`.zip`) | [📥 **yodabot_2.1.0_windows.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.1.0/yodabot_2.1.0_windows.zip) | Standalone package for Windows 10 & 11. Includes double-click `Launch_Windows.py` with automatic SAC/MOTW unblock, pure-Python cross-version Web GUI vault, and Python 3.13 installer. |
-| **Android / Termux** | `ARM64` (`.zip`) | [📥 **yodabot_2.1.0_mobile.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.1.0/yodabot_2.1.0_mobile.zip) | Mobile package for Android via Termux ARM64. Includes zero-friction `mobile_setup.sh` and global `yoda` command. |
-| **Linux Desktop** | `x86_64` (`.zip`) | [📥 **yodabot_2.1.0_linux.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.1.0/yodabot_2.1.0_linux.zip) | High-speed native Cython-compiled `.so` build for Ubuntu, Debian, Fedora, and Arch Linux x64. |
-| **Google Auth Helper** | `Android APK` (`.apk`) | [📥 **yoda-auth-helper.apk**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.1.0/yoda-auth-helper.apk) | Dedicated Android companion app that intercepts Google OAuth callbacks, enabling 100% automated Google login in Termux. |
+| **Windows Desktop** | `x64` (`.zip`) | [📥 **yodabot_2.2.0_windows.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.0/yodabot_2.2.0_windows.zip) | Standalone package for Windows 10 & 11. Includes `Launch_Windows.py` / self-repairing `launch_windows.bat` (auto `venv`), SAC/MOTW unblock, and pure-Python Web GUI vault. |
+| **Android / Termux** | `ARM64` (`.zip`) | [📥 **yodabot_2.2.0_mobile.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.0/yodabot_2.2.0_mobile.zip) | Free Mobile package for Android via Termux ARM64 (free for all Discord server members, with VIP/APEX roles unlocked). Includes `mobile_setup.sh` and global `yoda` command. |
+| **Linux Desktop** | `x86_64` (`.zip`) | [📥 **yodabot_2.2.0_linux.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.0/yodabot_2.2.0_linux.zip) | High-speed native Cython-compiled `.so` build for Ubuntu, Debian, Fedora, and Arch Linux x64. |
+| **Google Auth Helper** | `Android APK` (`.apk`) | [📥 **yoda-auth-helper.apk**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.0/yoda-auth-helper.apk) | Dedicated Android companion app that intercepts Google OAuth callbacks, enabling 100% automated Google login in Termux. |
 
 ---
 
@@ -27,7 +27,7 @@ Comprehensive step-by-step installation, authentication, and feature manuals are
 
 - 📖 **[Complete Command Reference (COMMANDS.md)](./COMMANDS.md)**
   - Comprehensive reference of all CLI commands and parameters.
-  - Golden Rule of Navigation: Double Enter (`2x Enter`) instant menu return.
+  - Golden Rule of Navigation: `Space + Enter` instant clear & menu return (plus `2x Enter` mid-farm stop).
   - Farming suites (`omega_farm`, `db_story_all`, `kagi`, `eza_run`).
   - Mission batch claiming (`mission`, `auto_mission`).
   - Team builder (`smart_team`), Ultimate Clash (`clash`), and box cleaner (`clean_box`).
@@ -46,6 +46,25 @@ Comprehensive step-by-step installation, authentication, and feature manuals are
   - Google account linking and mobile troubleshooting.
 
 ---
+
+## 🌟 What's New in v2.2.0
+
+- 🆕 **Dokkan Battle Global `6.7.5` Compatibility**:
+  - Updated client version + official hash (`6.7.5-2e191f7d...`) across Desktop and Mobile (`config.py`, `config.json`), plus hardened `auto_update_client_version()` fallback so new versions never mix with legacy `6.6.5` hashes.
+- 🪪 **k-ID Age Verification Integration (`AgeGateFlowController`)**:
+  - Full support for `oauth2_bearer_rails/verification_requested` -> `POST /auth/generate_auth_url` -> callback extraction (`sessionId` / `PASS`) -> `POST /auth/sign_in` (`k_id_session_id`) across **account creation (`new`)**, **login (`load`)**, **Google transfer**, and **Web GUI** (non-blocking HTTP `403` with link).
+  - Enforces clear English 18+ restriction handling and prevents saving incomplete `.json` files on underage/cancelled verification.
+- 🗄️ **Dokkan `6.7.5+` Database Schema Sync (`gb.db`)**:
+  - Added dynamic `sync_models_to_db()` to prune dropped `created_at`/`updated_at` and legacy columns from Peewee ORM models at runtime — fixing `mission`, `db_story_all`, and **Web GUI Box Viewer** card names, rarities, and types.
+  - Added hybrid `CardCategoryIdAggregations` support in `smart_team` and `change_team` (with automatic fallback to `card_card_categories` on older DBs).
+- ⌨️ **`Space + Enter` Clear Screen & `eza_run`/`seza_run` Enter Fix**:
+  - Replaced empty Enter screen-clearing with **`Space + Enter`** in `cli.py` and sub-prompts (`ask_double_enter`), unblocking *"press Enter to run all"* in `eza_run` and `seza_run`.
+- 🛠️ **Global CLI & Packaging Fixes**:
+  - Fixed `network.get_user_zbattles()` returning integer `0` instead of `[]` (fixing `TypeError` across `eza_list`, `seza_run`, `eza_id`, `eza`, `eza_exact`, `zeni`, and `complete_zbattle_stage`).
+  - Fixed `complete_zbattle_stage` CLI full-clear `NameError ('full_clear')`, `sell_cards` integer rarity lookup (`0=N, 1=R, 2=SR`), `sell_medals` wrong-medal loop bug, and `change_team` graceful `'q'` cancellation.
+  - **Mobile Free Access** (aligned with Desktop for any Discord member while keeping `VIP`/`APEX` commands exclusive) & **Clean Windows Packaging** (strict exclusion of `venv`/`.pyd` binaries + self-repairing `launch_windows.bat`).
+  - **100% English CLI Messages** across auth, k-ID, network refresh, and account transfer prompts.
+  - Verified with **284/284 automated tests passing**.
 
 ## 🌟 What's New in v2.1.0
 
