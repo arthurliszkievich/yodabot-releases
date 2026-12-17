@@ -1,23 +1,23 @@
-# ⚡ Yoda Bot v2.2.0 — Official Releases & Distribution
+# ⚡ Yoda Bot v2.2.1 — Official Releases & Distribution
 
-[![Release](https://img.shields.io/badge/Release-v2.2.0-gold?style=for-the-badge&logo=github)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.0)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android-blue?style=for-the-badge)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.0)
+[![Release](https://img.shields.io/badge/Release-v2.2.1-gold?style=for-the-badge&logo=github)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.1)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android-blue?style=for-the-badge)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.1)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](https://github.com/arthurliszkievich/yodabot-releases)
 
-Welcome to the official distribution repository for **Yoda Bot v2.2.0**, the premier high-performance automation suite and box management engine for *Dragon Ball Z: Dokkan Battle* (Global & Japan).
+Welcome to the official distribution repository for **Yoda Bot v2.2.1**, the premier high-performance automation suite and box management engine for *Dragon Ball Z: Dokkan Battle* (Global & Japan).
 
 ---
 
-## 📦 Direct Download Links (Release `v2.2.0`)
+## 📦 Direct Download Links (Release `v2.2.1`)
 
 Download the release package designed specifically for your operating system:
 
 | Platform / Component | Architecture / Format | Direct Download Link | Description |
 | :--- | :--- | :--- | :--- |
-| **Windows Desktop** | `x64` (`.zip`) | [📥 **yodabot_2.2.0_windows.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.0/yodabot_2.2.0_windows.zip) | Standalone package for Windows 10 & 11. Includes `Launch_Windows.py` / self-repairing `launch_windows.bat` (auto `venv`), SAC/MOTW unblock, and pure-Python Web GUI vault. |
-| **Android / Termux** | `ARM64` (`.zip`) | [📥 **yodabot_2.2.0_mobile.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.0/yodabot_2.2.0_mobile.zip) | Free Mobile package for Android via Termux ARM64 (free for all Discord server members, with VIP/APEX roles unlocked). Includes `mobile_setup.sh` and global `yoda` command. |
-| **Linux Desktop** | `x86_64` (`.zip`) | [📥 **yodabot_2.2.0_linux.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.0/yodabot_2.2.0_linux.zip) | High-speed native Cython-compiled `.so` build for Ubuntu, Debian, Fedora, and Arch Linux x64. |
-| **Google Auth Helper** | `Android APK` (`.apk`) | [📥 **yoda-auth-helper.apk**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.0/yoda-auth-helper.apk) | Dedicated Android companion app that intercepts Google OAuth callbacks, enabling 100% automated Google login in Termux. |
+| **Windows Desktop** | `x64` (`.zip`) | [📥 **yodabot_2.2.1_windows.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.1/yodabot_2.2.1_windows.zip) | Standalone package for Windows 10 & 11. Includes `Launch_Windows.py` / self-repairing `launch_windows.bat` (real Python 3 check + auto `venv`), SAC/MOTW unblock, and pure-Python Web GUI vault. |
+| **Android / Termux** | `ARM64` (`.zip`) | [📥 **yodabot_2.2.1_mobile.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.1/yodabot_2.2.1_mobile.zip) | Free Mobile package for Android via Termux ARM64 (free for all Discord server members, with VIP/APEX roles unlocked). Includes `mobile_setup.sh` and global `yoda` command. |
+| **Linux Desktop** | `x86_64` (`.zip`) | [📥 **yodabot_2.2.1_linux.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.1/yodabot_2.2.1_linux.zip) | High-speed native Cython-compiled `.so` build for Ubuntu, Debian, Fedora, and Arch Linux x64. |
+| **Google Auth Helper** | `Android APK` (`.apk`) | [📥 **yoda-auth-helper.apk**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.1/yoda-auth-helper.apk) | Dedicated Android companion app that intercepts Google OAuth callbacks, enabling 100% automated Google login in Termux. |
 
 ---
 
@@ -46,6 +46,18 @@ Comprehensive step-by-step installation, authentication, and feature manuals are
   - Google account linking and mobile troubleshooting.
 
 ---
+
+## 🌟 What's New in v2.2.1
+
+- 🎯 **Mission & Smart Team Fixes (`30556`, `30597+`, `35082`)**:
+  - Fixed `No module named 'smart_team'` in `mission.py`, deduplicated category lookups, and avoided clobbering Smart Team decks with `fill=False`.
+  - Enforced exact Super (`10..14`) vs Extreme (`20..24`) matching in `change_team.py` (fixing Mission `30556`) and prioritized live/visible `sugoroku_map_ids` (`17370795` over retired/hidden `17330035`).
+- 🔑 **Automatic *Portal of Memories* Key Resolver & Error Handling**:
+  - Added `KagiService.resolve_portal_key` (resolving exact DB/API keys, costs, and owned balances beforehand), stopped masking `invalid_requiring_card_quest_limitation_conditions` as `unavailable_quest`, and suppressed `Unknown server response` dumps for handled stage errors.
+  - Added temporary compliant deck recovery (restoring the original deck on retry failure) and per-run `(stage_id, diff)` block caching for unmet card limitations.
+- ⏭️ **Skip Completed Stages in `omega_farm` & `seza_run`**:
+  - `omega_farm` skips completed `(stage_id, difficulty)` entries using `/user_areas` and exits cleanly with zero stamina/DS refills when 0 pending; `seza_run` skips completed SEZAs (`max_clear_level >= MAX(level)`) while preserving `--all`/`--force` replay for awakening medals.
+- 🪟 **Windows Launcher Python Check**: `launch_windows.bat` verifies real Python 3 (ignoring Microsoft Store `WindowsApps` stubs) with clear Winget/PATH instructions, and `Launch_Windows.py` keeps interactive consoles open on fatal bootstrap errors.
 
 ## 🌟 What's New in v2.2.0
 
