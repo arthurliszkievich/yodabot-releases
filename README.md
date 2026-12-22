@@ -1,23 +1,23 @@
-# ⚡ Yoda Bot v2.2.1 — Official Releases & Distribution
+# ⚡ Yoda Bot v2.2.2 — Official Releases & Distribution
 
-[![Release](https://img.shields.io/badge/Release-v2.2.1-gold?style=for-the-badge&logo=github)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.1)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android-blue?style=for-the-badge)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.1)
+[![Release](https://img.shields.io/badge/Release-v2.2.2-gold?style=for-the-badge&logo=github)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.2)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android-blue?style=for-the-badge)](https://github.com/arthurliszkievich/yodabot-releases/releases/tag/v2.2.2)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](https://github.com/arthurliszkievich/yodabot-releases)
 
-Welcome to the official distribution repository for **Yoda Bot v2.2.1**, the premier high-performance automation suite and box management engine for *Dragon Ball Z: Dokkan Battle* (Global & Japan).
+Welcome to the official distribution repository for **Yoda Bot v2.2.2**, the premier high-performance automation suite and box management engine for *Dragon Ball Z: Dokkan Battle* (Global & Japan).
 
 ---
 
-## 📦 Direct Download Links (Release `v2.2.1`)
+## 📦 Direct Download Links (Release `v2.2.2`)
 
 Download the release package designed specifically for your operating system:
 
 | Platform / Component | Architecture / Format | Direct Download Link | Description |
 | :--- | :--- | :--- | :--- |
-| **Windows Desktop** | `x64` (`.zip`) | [📥 **yodabot_2.2.1_windows.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.1/yodabot_2.2.1_windows.zip) | Standalone package for Windows 10 & 11. Includes `Launch_Windows.py` / self-repairing `launch_windows.bat` (real Python 3 check + auto `venv`), SAC/MOTW unblock, and pure-Python Web GUI vault. |
-| **Android / Termux** | `ARM64` (`.zip`) | [📥 **yodabot_2.2.1_mobile.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.1/yodabot_2.2.1_mobile.zip) | Free Mobile package for Android via Termux ARM64 (free for all Discord server members, with VIP/APEX roles unlocked). Includes `mobile_setup.sh` and global `yoda` command. |
-| **Linux Desktop** | `x86_64` (`.zip`) | [📥 **yodabot_2.2.1_linux.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.1/yodabot_2.2.1_linux.zip) | High-speed native Cython-compiled `.so` build for Ubuntu, Debian, Fedora, and Arch Linux x64. |
-| **Google Auth Helper** | `Android APK` (`.apk`) | [📥 **yoda-auth-helper.apk**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.1/yoda-auth-helper.apk) | Dedicated Android companion app that intercepts Google OAuth callbacks, enabling 100% automated Google login in Termux. |
+| **Windows Desktop** | `x64` (`.zip`) | [📥 **yodabot_2.2.2_windows.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.2/yodabot_2.2.2_windows.zip) | Standalone package for Windows 10 & 11. Includes `Launch_Windows.py` / self-repairing `launch_windows.bat` (real Python 3 check + auto `venv`), SAC/MOTW unblock, and pure-Python Web GUI vault. |
+| **Android / Termux** | `ARM64` (`.zip`) | [📥 **yodabot_2.2.2_mobile.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.2/yodabot_2.2.2_mobile.zip) | Free Mobile package for Android via Termux ARM64 (free for all Discord server members, with VIP/APEX roles unlocked). Includes `mobile_setup.sh` and global `yoda` command. |
+| **Linux Desktop** | `x86_64` (`.zip`) | [📥 **yodabot_2.2.2_linux.zip**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.2/yodabot_2.2.2_linux.zip) | High-speed native Cython-compiled `.so` build for Ubuntu, Debian, Fedora, and Arch Linux x64. |
+| **Google Auth Helper** | `Android APK` (`.apk`) | [📥 **yoda-auth-helper.apk**](https://github.com/arthurliszkievich/yodabot-releases/releases/download/v2.2.2/yoda-auth-helper.apk) | Dedicated Android companion app that intercepts Google OAuth callbacks, enabling 100% automated Google login in Termux. |
 
 ---
 
@@ -46,6 +46,13 @@ Comprehensive step-by-step installation, authentication, and feature manuals are
   - Google account linking and mobile troubleshooting.
 
 ---
+
+## 🌟 What's New in v2.2.2
+
+- 🔍 **Unmasked Google Transfer & OAuth Error Diagnostics**:
+  - `network.post_auth_link()` no longer raises raw `HTTPError` on `4xx`/`5xx` responses; it safely preserves API error JSON or structured `http_<code>` payloads while keeping `client_version` auto-healing intact.
+  - `commands/transfer.py` now reports exact server error codes/messages, logs technical details to `yoda.log`, and prints actionable hints for `verification_requested` (k-ID), `client_transferred`, `invalid_token`, unlinked Google accounts, and `503`/maintenance.
+  - `network.request_gtoken()` now prints a clear `[Hint]` when Google returns `invalid_grant` (expired/reused code or `redirect_uri` mismatch; paste within ~60s).
 
 ## 🌟 What's New in v2.2.1
 
