@@ -1,4 +1,4 @@
-# 📖 Yoda Bot v2.2.2 — Complete Command Reference Manual
+# 📖 Yoda Bot v2.2.3 — Complete Command Reference Manual
 ### The Definitive CLI & Web GUI Operating Manual for Dokkan Battle Automation
 
 ---
@@ -31,7 +31,7 @@
 | :--- | :--- | :---: | :--- |
 | **`info`** | *none* | Free / Standard | Displays a comprehensive status card of the active account: User ID, Rank, Dragon Stones, Zeni, Current/Max Stamina, Card Box capacity, and Active Deck team composition. |
 | **`help`** | `[command]` | Free / Standard | Displays the interactive help catalog with grouped categories and parameter descriptions. |
-| **`new`** | *interactive* | Free / Standard | Guided wizard to initialize a brand-new Dokkan Battle account, automatically completing the intro tutorial and prologue. |
+| **`new`** | *interactive* | Free / Standard | Guided wizard to initialize a brand-new Dokkan Battle account, automatically completing the intro tutorial and prologue. Saved account limits: 10 Free / 100 VIP / 250 APEX (`account_limit` to check). |
 | **`load`** | `<account_name>` | Free / Standard | Switches the active session to a saved profile from the `saves/` folder. Supports tab completion. |
 | **`transfer`** | *interactive* | Free / Standard | Transfers an existing account into Yoda Bot via Transfer Code or Google Auto-Login (CDP). |
 | **`gui`** | *none* | APEX Exclusive | Spawns the background server and launches the interactive visual Web GUI in your browser (`http://127.0.0.1:8080`). |
@@ -43,10 +43,10 @@
 
 | Command | Arguments | Access Tier | Description |
 | :--- | :--- | :---: | :--- |
-| **`omega_farm`** | *interactive* | Standard / VIP | The master end-to-end farming engine. Runs Quest Mode (Areas 1–35+), Dragon Ball Stories, Story Events, and Dokkan Events with automatic team replenishment and stamina management. |
+| **`omega_farm`** | *interactive* | Free / Standard | The master end-to-end farming engine. Runs Quest Mode (Areas 1–35+), Dragon Ball Stories, Story Events, and Dokkan Events with automatic team replenishment and stamina management. |
 | **`db_story_all`** | *none* | VIP Tier | Scans and clears every incomplete Dragon Ball Story event and sub-difficulty in one go, claiming hundreds of first-clear Dragon Stones. |
-| **`kagi`** | `<stage_id(s)>` | Free / Standard | **Portal of Memories** automated farmer. Uses Story, Challenge, or Z-Battle Keys to farm stages that are currently closed in regular rotation. |
-| **`eza_run`** | `<stage_id>` `[target_lv]` | Free / Standard | Auto-climbs Extreme Z-Battle stages sequentially from Level 1 up to Level 30 (or custom target) for Dragon Stones, Grand Kais, and Awakening Medals. |
+| **`kagi`** | `<stage_id(s)>` | VIP Tier | **Portal of Memories** automated farmer. Uses Story, Challenge, or Z-Battle Keys to farm stages that are currently closed in regular rotation. |
+| **`eza_run`** | `<stage_id>` `[target_lv]` | VIP Tier | Auto-climbs Extreme Z-Battle stages sequentially from Level 1 up to Level 30 (or custom target) for Dragon Stones, Grand Kais, and Awakening Medals. |
 | **`stage`** | `<stage_id> [times] [diff]` | Free / Standard | Farms a specific stage for `[times]` repetitions (default: 1) with optional difficulty. Example: `stage 575001 5` to run 5 times, displaying progress `Run X/N`. |
 | **`auto_ds`** | `[on\|off\|status]` | Free / Standard | Toggles persistent **Auto-Refill Stamina (Dragon Stone)** mode. When enabled, automatically spends 1 DS after Aged Meat runs out (stops automatically if DS reaches 0). |
 
@@ -69,7 +69,7 @@
 
 | Command | Arguments | Access Tier | Description |
 | :--- | :--- | :---: | :--- |
-| **`mission`** | *none* | Free / Standard | Interactive categorical mission browser. Lets you inspect and claim rewards by category: Daily, Event, Campaign, Special, King Kai, and Supreme Kai missions. |
+| **`mission`** | *none* | VIP Tier | Interactive categorical mission browser. Lets you inspect and claim rewards by category: Daily, Event, Campaign, Special, King Kai, and Supreme Kai missions. |
 | **`auto_mission`** | *none* | VIP Tier | **1-Click Batch Claim**. Automatically checks all completed missions across every category, claims all pending rewards, and prints a consolidated summary of Dragon Stones, Orbs, and Tickets acquired. |
 
 ---
@@ -78,10 +78,10 @@
 
 | Command | Arguments | Access Tier | Description |
 | :--- | :--- | :---: | :--- |
-| **`smart_team`** | `[category/type]` | Free / Standard | **Algorithmic Team Builder**. Analyzes your available card box against target stage requirements and builds an optimized team with matching Leader Skill, optimal link synergies, and element advantage. Renders an ASCII team preview. |
+| **`smart_team`** | `[category/type]` | VIP Tier | **Algorithmic Team Builder**. Analyzes your available card box against target stage requirements and builds an optimized team with matching Leader Skill, optimal link synergies, and element advantage. Renders an ASCII team preview. |
 | **`deck_change`** | `<1-8>` | Free / Standard | Switches your currently active in-game deck slot (1 through 8) instantly. |
-| **`clash`** | *interactive* | Standard / VIP | **Ultimate Clash / Battlefield Automation**. Displays live status banner (`🟢 ACTIVE` or `🔴 INACTIVE`), parses available enemies, and deploys mono-type or high-synergy category teams to defeat all bosses. |
-| **`clean_box`** | `<zeni/baba>` | Free / Standard | **Bulk Box Cleaner**. Analyzes duplicate cards in your box. If a unit's 4 Hidden Potential paths are already unlocked (or if the unit is an unneeded SR/R), safely converts surplus dupes into Zeni or Baba Points. Locked units are strictly protected. |
+| **`clash`** | *interactive* | VIP Tier | **Ultimate Clash / Battlefield Automation**. Displays live status banner (`🟢 ACTIVE` or `🔴 INACTIVE`), parses available enemies, and deploys mono-type or high-synergy category teams to defeat all bosses. |
+| **`clean_box`** | `<zeni/baba>` | VIP Tier | **Bulk Box Cleaner**. Analyzes duplicate cards in your box. If a unit's 4 Hidden Potential paths are already unlocked (or if the unit is an unneeded SR/R), safely converts surplus dupes into Zeni or Baba Points. Locked units are strictly protected. |
 
 ---
 
